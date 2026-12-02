@@ -1,0 +1,27 @@
+CAIRO UNIVERSITY_FACULTY OF COMPUTERS AND ARTIFICIAL INTELLIGENCE
+
+// File with team details and who did which part of the code
+SECTION:       S5,S6 
+
+ZIP_FILE:      CS213_A3_Part1_S5,S6_20250085_20250801_20250844_20251219.zip
+
+ID1:           20250085
+NAME1:         A'laa Khaled Sayed
+SECTION:       S5,S6     
+
+ID2:           20250801
+NAME2:         Habiba Ibrahim Metwaly
+SECTION:       S5,S6 
+
+ID3:           20250844
+NAME3:         Mahmoud Abd El-Khaliq Salah
+SECTION:       S23,S24
+     
+
+ID4:           20251219
+NAME4:         Aesha Osama Abd El-Hafeez
+SECTION:       S5,S6 
+
+GITHUB:        https://github.com/AlaaKhaled111/CS213_A3_20250085_20250801_20250844_20251219.git
+VIDEO_DESIGN:  
+VIDEO_GUI:     
