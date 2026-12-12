@@ -2,9 +2,12 @@
 #include "XO_Game.h"
 #include "Numerical_TicTacToe.h"
 #include "Memory_Game.h" 
+#include "SUS.h"
+#include "Connect_Four.h"
 #include <iostream>
 #include <limits>
 #include <memory>
+
 
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
@@ -33,14 +36,34 @@ void play_memory() {
     game.run();
 }
 
+void play_SUS() {
+    auto ui = std::make_shared<SUSConsoleUI>();
+    auto board = std::make_shared<SUSBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void play_FourInARow() {
+    auto ui = std::make_shared<FourInARowConsoleUI>();
+    auto board = std::make_shared<FourInARowBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
             << "   FCAI Board Games Menu\n"
             << "==============================\n"
-            << "1. Classic X-O (3x3)\n"
-            << "2. Numerical Tic-Tac-Toe (3x3)\n"
-            << "3. Memory Tic-Tac-Toe (3x3)\n"
+            << "1. XO_Classic (3x3)\n"
+            << "2. SUS (3x3)\n"
+            << "3. Four In a Row \n"
+            << "4. Numerical Tic-Tac-Toe (3x3)\n"
+            << "5. Memory Tic-Tac-Toe (3x3)\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -58,11 +81,17 @@ int main() {
             play_xo();
             break;
         case 2:
-            play_numerical();
+            play_SUS();
             break;
         case 3:
-            play_memory();
+            play_FourInARow();
             break;
+        case 4:
+            play_numerical();
+            break;
+        case 5:
+            play_memory();
+            break; 
         default:
             std::cout << "Invalid choice. Try again.\n";
             break;
