@@ -4,6 +4,7 @@
 #include "Memory_Game.h" 
 #include "SUS.h"
 #include "Connect_Four.h"
+#include "Infinity_Game.h"
 #include <iostream>
 #include <limits>
 #include <memory>
@@ -54,6 +55,15 @@ void play_FourInARow() {
     game.run();
 }
 
+void play_infinity() {
+    auto ui = std::make_shared<InfinityConsoleUI>();
+    auto board = std::make_shared<InfinityBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
@@ -64,6 +74,7 @@ int main() {
             << "3. Four In a Row \n"
             << "4. Numerical Tic-Tac-Toe (3x3)\n"
             << "5. Memory Tic-Tac-Toe (3x3)\n"
+            << "6. Infinity Tic-Tac-Toe (3x3)\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -92,6 +103,9 @@ int main() {
         case 5:
             play_memory();
             break; 
+        case 6:
+            play_infinity();
+            break;
         default:
             std::cout << "Invalid choice. Try again.\n";
             break;
